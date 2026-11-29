@@ -212,9 +212,8 @@
     }
 }
 
-/* Summary Stat Cards  */
 
-/* 3-column grid on desktop with spacing below before the next section */
+
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -222,7 +221,7 @@
   margin-bottom: 20px;
 }
 
-/* Base card styling with a top accent border and vertical stack layout */
+
 .stat-card {
   min-width: 0;
   background: #ffffff;
@@ -238,15 +237,15 @@
 
 /* Accent colors for each of the three stat cards */
 .stat-card.stat-blue {
-  border-top-color: #2563eb; /* Blue accent */
+  border-top-color: #2563eb; 
 }
 
 .stat-card.stat-purple {
-  border-top-color: #7c3aed; /* Purple accent */
+  border-top-color: #7c3aed; 
 }
 
 .stat-card.stat-green {
-  border-top-color: #10b981; /* Green accent */
+  border-top-color: #10b981; 
 }
 
 /* Small uppercase heading label inside each stat card */
@@ -345,7 +344,7 @@
   }
 }
 
-/* Stream Selector Popup Modal */
+
 .stream-modal-overlay {
   position: fixed;
   inset: 0;

@@ -194,7 +194,7 @@ function Dashboard({ onStreamChange, onNavigate }: DashboardProps) {
             </div>
           </div>
 
-          {/* Right chart card: Highest Z-Score Cutoff */}
+          {/* Highest Z-Score Cutoff */}
           <div className="chart-card">
             <h3 className="chart-title">
               Highest Z-Score Cutoffs ({selectedStream === "All" ? "All Streams" : selectedStream})

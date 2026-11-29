@@ -1,9 +1,9 @@
 const db = require('./database');
 
 const ugcCourses = [
-  // ==========================================
-  // 1. UNIVERSITY OF COLOMBO (UoC) - 8 Degrees
-  // ==========================================
+  
+  //UNIVERSITY OF COLOMBO (UoC) - 8 Degrees
+  
   {
     code: "UOC-CS",
     name: "BSc in Computer Science (Hons)",
@@ -236,9 +236,9 @@ const ugcCourses = [
     })
   },
 
-  // ==========================================
-  // 2. UNIVERSITY OF MORATUWA (UoM) - 8 Degrees
-  // ==========================================
+
+  //  UNIVERSITY OF MORATUWA (UoM) - 8 Degrees
+
   {
     code: "UOM-ENG",
     name: "BSc Engineering (Hons)",
@@ -472,9 +472,9 @@ const ugcCourses = [
     })
   },
 
-  // ==================================================
-  // 3. UNIVERSITY OF SRI JAYEWARDENEPURA (USJ) - 8 Degrees
-  // ==================================================
+ 
+  // UNIVERSITY OF SRI JAYEWARDENEPURA (USJ) - 8 Degrees
+ 
   {
     code: "USJ-BBA",
     name: "BSc in Business Administration (Special)",
@@ -707,9 +707,9 @@ const ugcCourses = [
     })
   },
 
-  // ==========================================
-  // 4. UNIVERSITY OF PERADENIYA (UoP) - 6 Degrees
-  // ==========================================
+  
+  // UNIVERSITY OF PERADENIYA (UoP) - 6 Degrees
+ 
   {
     code: "UOP-ENG",
     name: "BSc Engineering (Hons)",

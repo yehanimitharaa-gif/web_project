@@ -67,7 +67,7 @@ function Finder({ onOpen }: Props) {
     setError("");
 
     try {
-      // SQLite Backend API එකට Request එක යැවීම
+     
       const response = await fetch('http://localhost:5000/api/courses/suggest', {
         method: 'POST',
         headers: {
@@ -93,7 +93,7 @@ function Finder({ onOpen }: Props) {
           preferHighDemand: preferHigh,
         };
         
-        // Backend එකෙන් එන දත්ත UI එකේ Suggestion format එකට සැකසීම
+        
         const formattedResults: Suggestion[] = result.data.map((item: any) => {
           const matchedUni = universities.find(
             (u) => u.name.toLowerCase().includes(item.university.toLowerCase()) || u.shortName === item.shortName

@@ -296,7 +296,7 @@ function App() {
 
         {page === "home" && selected && (
           <section>
-            {/* "All universities" සහ History Back බොත්තම එකම පේළියක දකුණු පැත්තෙන් */}
+            {}
             <div style={{ display: "flex", gap: "10px", alignItems: "center", marginBottom: "16px", flexWrap: "wrap" }}>
               <button
                 type="button"

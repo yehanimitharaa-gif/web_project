@@ -159,8 +159,8 @@ router.get('/dashboard', (req, res) => {
       color: barColors[idx % barColors.length]
     }));
 
-    // 3. Summary Stat Cards for this stream
-    // Most Selected University (university with highest total student intake in this stream)
+    
+    // Most Selected University 
     const uniIntakeMap = {};
     rows.forEach((c) => {
       uniIntakeMap[c.university] = (uniIntakeMap[c.university] || 0) + (c.intake || 0);
