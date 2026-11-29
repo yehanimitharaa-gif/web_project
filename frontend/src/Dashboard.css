@@ -1,0 +1,485 @@
+/* Page wrapper */
+.dashboard-page {
+    padding: 20px;
+}
+
+/* Top banner and stream button */
+
+.dashboard-box {
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: #fff;
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    
+}
+
+.dashboard-h2{
+    margin: 0 0 6px;
+}
+
+.dashboard-p{
+    margin: 0;
+    opacity: 0.9;
+}
+
+.dashboard-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    opacity: 0.95;
+}
+
+.stream-btm{
+    background: #e0f2fe;
+    color: #1e3a8a;
+    border: 2px solid #bae6fd;
+    border-radius: 14px;
+    padding: 12px 18px;
+    max-width: 140px;
+    text-align: center;
+    line-height: 1.25;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,.14);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.stream-btm:hover {
+    transform: translateY(-2px);
+    background: #eff6ff;
+}
+
+/* Chart card and title */
+
+.chart-title {
+    margin: 0 0 18px;
+    color: #1e3a8a;
+    font-size: 18px;
+}
+
+.chart-card {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+
+/* Bar chart layout & bars */
+
+.bar-chart {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    gap: 16px;
+    height: 220px;
+    padding-top: 12px;
+    border-bottom: 1px solid #cbd5e1;
+}
+
+.bar-item{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    height: 100%;
+}
+
+.bar-value {
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 6px;
+}
+
+.bar-track {
+    width: 100%;
+    border-radius: 8px 8px 0 0;
+    transition: height 0.3s ease;
+}
+
+.bar-track {
+    width: 100%;
+    max-width: 44px;
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+}
+
+.bar-fill {
+    width: 100%;
+    border-radius: 8px 8px 0 0;
+    transition: height 0.3s ease;
+}
+
+.bar-label {
+    margin-top: 8px;
+    font-size: 12px;
+    color: #334155;
+    text-align: center;
+}
+
+/* Two-column chatts grid */
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+    margin-top: 20px;
+}
+
+.chart-card {
+    min-width: 0;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+
+@media (max-width: 768px) {
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Action cards grid */
+
+.action-grid{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 20px;
+}
+.action-card {
+    min-width: 0;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 22px 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.06);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.action-card h3 {
+    margin: 0 0 6px;
+    color: #1e3a8a;
+    font-size: 18px;
+}
+
+.action-card p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.action-btn {
+    align-self: flex-start;
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.action-btn:hover {
+    background: #1e40af;
+}
+
+@media (max-width: 768px) {
+    .action-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Summary Stat Cards  */
+
+/* 3-column grid on desktop with spacing below before the next section */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+/* Base card styling with a top accent border and vertical stack layout */
+.stat-card {
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-top: 4px solid #2563eb;
+  border-radius: 16px;
+  padding: 18px 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Accent colors for each of the three stat cards */
+.stat-card.stat-blue {
+  border-top-color: #2563eb; /* Blue accent */
+}
+
+.stat-card.stat-purple {
+  border-top-color: #7c3aed; /* Purple accent */
+}
+
+.stat-card.stat-green {
+  border-top-color: #10b981; /* Green accent */
+}
+
+/* Small uppercase heading label inside each stat card */
+.stat-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: #64748b;
+}
+
+/* Primary value (university or degree name) */
+.stat-value {
+  font-size: 17px;
+  font-weight: 700;
+  color: #1e3a8a;
+  line-height: 1.3;
+}
+
+/* Secondary caption/subtitle text */
+.stat-sub {
+  font-size: 13px;
+  color: #475569;
+}
+
+/* Stack stat cards into 1 column on tablets and mobile screens */
+@media (max-width: 900px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Action Cards Grid (3 equal columns) */
+.action-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 20px;
+  margin-top: 20px;
+  align-items: stretch;
+}
+
+.action-card {
+  box-sizing: border-box;
+  height: 100%;
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 22px 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.action-card h3 {
+  margin: 0 0 6px;
+  color: #1e3a8a;
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.action-card p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.action-btn {
+  margin-top: auto;
+  align-self: flex-start;
+  display: inline-block;
+  text-decoration: none;
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.action-btn:hover {
+  background: #1e40af;
+}
+
+@media (max-width: 900px) {
+  .action-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Stream Selector Popup Modal */
+.stream-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.stream-modal {
+  background: #ffffff;
+  border-radius: 18px;
+  width: 100%;
+  max-width: 580px;
+  padding: 24px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  border: 1px solid #cbd5e1;
+  animation: modalPop 0.18s ease-out;
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.stream-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.stream-modal-header h3 {
+  margin: 0 0 4px;
+  color: #1e3a8a;
+  font-size: 20px;
+}
+
+.stream-modal-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13.5px;
+}
+
+.stream-modal-close {
+  background: #f1f5f9;
+  border: none;
+  color: #475569;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.stream-modal-close:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.stream-options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.stream-option-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  background: #f8fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.stream-option-card:hover {
+  border-color: #3b82f6;
+  background: #eff6ff;
+  transform: translateY(-1px);
+}
+
+.stream-option-card.active {
+  border-color: #2563eb;
+  background: #eff6ff;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.15);
+}
+
+.stream-option-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.stream-option-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.stream-option-text strong {
+  color: #1e3a8a;
+  font-size: 14.5px;
+}
+
+.stream-option-text span {
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.stream-check {
+  color: #2563eb;
+  font-weight: 800;
+  font-size: 16px;
+}
+
+@media (max-width: 600px) {
+  .stream-options-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -8,8 +8,9 @@ import DemandChart from "./DemandChart";
 import { universities, rankings } from "./data";
 import type { University, Degree } from "./data";
 import { programMeta } from "./Demand";
+import Dashboard from "./Dashboard";
 
-type Page = "home" | "ranking" | "finder" | "hostel";
+type Page = "home" | "ranking" | "finder" | "hostel" | "dashboard";
 type Tab = "about" | "registration" | "degrees";
 type DegTab = "overview" | "modules" | "jobs" | "demand";
 
@@ -87,7 +88,7 @@ function Banner({ uni }: { uni: University }) {
 
 function App() {
   const [user, setUser] = useState<string | null>(localStorage.getItem("unipath_current"));
-  const [page, setPage] = useState<Page>("home");
+  const [page, setPage] = useState<Page>("dashboard");
   const [search, setSearch] = useState("");
   const [selected, setSelected] = useState<University | null>(null);
   const [tab, setTab] = useState<Tab>("about");
@@ -196,6 +197,8 @@ function App() {
           UniPath 🎓
         </h1>
         <nav>
+
+          <button type="button" onClick={() => navigateToPage("dashboard")}>Dashboard</button>
           <button type="button" onClick={() => navigateToPage("home")}>Universities</button>
           <button type="button" onClick={() => navigateToPage("finder")}>🎯 Find my degree</button>
           <button type="button" onClick={() => navigateToPage("hostel")}>🏠 Hostels</button>
@@ -217,6 +220,10 @@ function App() {
               ← Back
             </button>
           </div>
+        )}
+
+        {page === "dashboard" && (
+        <Dashboard onNavigate={(targetPage) => navigateToPage(targetPage)} />
         )}
 
         {page === "finder" && <Finder onOpen={openFromFinder} />}
