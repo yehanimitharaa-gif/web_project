@@ -2,7 +2,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { universities } from "./data";
+import { calculateHostelPossibility } from "./HostelEligibility";
 import "./Hostel.css";
+
+
 
 type Props = { initialUniId?: string };
 
@@ -232,6 +235,20 @@ export default function Hostel({ initialUniId }: Props) {
     [form, uni.name]
   );
 
+  const eligibility = useMemo(
+    () =>
+      calculateHostelPossibility({
+        uniId,
+        district: form.district,
+        distanceKm: Number(form.distance) || 0,
+        annualIncome: Number(form.income) || 0,
+        familyMembers: Number(form.family) || 1,
+        hasSiblingInUni: form.sibling,
+        hasMedicalCondition: form.medical,
+      }),
+    [uniId, form]
+  );
+
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(summary);
@@ -305,6 +322,44 @@ export default function Hostel({ initialUniId }: Props) {
             Medical condition
           </label>
         </div>
+        <div className={`eligibility-box eligibility-${eligibility.badgeColor}`}>
+          <div className="eligibility-header">
+            <div>
+              <span className="eligibility-label">Estimated Hostel Possibility ({uni.shortName})</span>
+              <h4 className="eligibility-title">
+                {eligibility.hasEnoughData
+                  ? `${eligibility.level} (${eligibility.score}%)`
+                  : "Awaiting details"}
+              </h4>
+            </div>
+
+            {eligibility.hasEnoughData && (
+              <span className={`eligibility-pill pill-${eligibility.badgeColor}`}>
+                {eligibility.level}
+              </span>
+            )}
+          </div>
+
+          {eligibility.hasEnoughData && (
+            <div className="eligibility-bar-track">
+              <div
+                className={`eligibility-bar-fill fill-${eligibility.badgeColor}`}
+                style={{ width: `${eligibility.score}%` }}
+              />
+            </div>
+          )}
+
+          <ul className="eligibility-reasons">
+            {eligibility.reasons.map((r) => (
+              <li key={r}>{r}</li>
+            ))}
+          </ul>
+
+          <p className="muted small-note">
+            * This is an unofficial guidance estimate based on common Sri Lankan university criteria (distance, income, and special needs). Final selection is decided solely by {uni.name}.
+          </p>
+        </div>
+        
         <pre className="hostel-summary">{summary}</pre>
         <div className="form-actions">
           <button className="primary small" onClick={copy}>{copied ? "Copied ✓" : "📋 Copy details"}</button>
