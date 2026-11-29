@@ -1,7 +1,7 @@
 const sqlite3 = require('sqlite3').verbose();
 const path = require('path');
 
-// database.sqlite නමින් file එකක් ස්වයංක්‍රීයව backend folder එක තුළ හැදෙනු ඇත
+
 const dbPath = path.resolve(__dirname, 'database.sqlite');
 
 const db = new sqlite3.Database(dbPath, (err) => {
@@ -12,7 +12,7 @@ const db = new sqlite3.Database(dbPath, (err) => {
   }
 });
 
-// Tables නිර්මාණය කිරීම (Courses සහ Boardings සඳහා)
+
 db.serialize(() => {
   db.run(`CREATE TABLE IF NOT EXISTS courses (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -27,9 +27,9 @@ db.serialize(() => {
     jobDemand TEXT,
     intake INTEGER,
     districtCutoffs TEXT,
-    overview TEXT,          -- අලුතින් එකතු කළා
-    yearContent TEXT,       -- අලුතින් එකතු කළා (JSON string ලෙස)
-    jobMarket TEXT          -- අලුතින් එකතු කළා (JSON string ලෙස)
+    overview TEXT,          
+    yearContent TEXT,       
+    jobMarket TEXT          
   )`);
 
   db.run(`CREATE TABLE IF NOT EXISTS boardings (
